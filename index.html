@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neymar Six Seven Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-shadow: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        .score-board {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+
+        /* Palco do Jogo */
+        .stage {
+            width: 300px;
+            height: 350px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            border: 4px solid #00ff88;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+        }
+
+        /* O "Neymar" em formato de Sprite/Boneco Animado */
+        .neymar {
+            width: 120px;
+            height: 220px;
+            position: relative;
+            transition: transform 0.1s ease;
+            transform-origin: bottom center;
+        }
+
+        /* Elementos Visuais do Personagem */
+        .hair {
+            width: 40px;
+            height: 25px;
+            background: #f1c40f; /* Cabelo Loiro/Platinado */
+            border-radius: 20px 20px 0 0;
+            position: absolute;
+            top: 0;
+            left: 40px;
+        }
+
+        .head {
+            width: 50px;
+            height: 50px;
+            background: #e0ac9d;
+            border-radius: 50%;
+            position: absolute;
+            top: 20px;
+            left: 35px;
+        }
+
+        .shirt {
+            width: 70px;
+            height: 80px;
+            background: #cbfa03; /* Camisola Amarela do Brasil */
+            border-radius: 10px 10px 0 0;
+            position: absolute;
+            top: 70px;
+            left: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: #002776;
+            font-size: 1.5rem;
+        }
+
+        .legs {
+            width: 60px;
+            height: 60px;
+            position: absolute;
+            top: 150px;
+            left: 30px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .leg {
+            width: 20px;
+            height: 100%;
+            background: #002776; /* Calções Azuis */
+            border-radius: 0 0 5px 5px;
+        }
+
+        /* Efeito/Animação do Passinho Six Seven */
+        .neymar.dance-left {
+            transform: scale(1.1) skewX(-15deg) translateY(-20px);
+        }
+
+        .neymar.dance-right {
+            transform: scale(1.1) skewX(15deg) translateY(-20px);
+        }
+
+        /* Botão de Ação */
+        .dance-btn {
+            background: linear-gradient(90deg, #00ff88, #00aeff);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #111;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .dance-btn:activate {
+            transform: scale(0.95);
+        }
+
+        .dance-btn:hover {
+            box-shadow: 0 8px 25px rgba(0, 255, 136, 0.7);
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Neymar: No Passinho do Six Seven! 🕺🔥</h1>
+    
+    <div class="score-board">
+        Passinhos Concluídos: <span id="dance-count">0</span>
+    </div>
+
+    <div class="stage">
+        <div class="neymar" id="neymar-player">
+            <div class="hair"></div>
+            <div class="head"></div>
+            <div class="shirt">10</div>
+            <div class="legs">
+                <div class="leg"></div>
+                <div class="leg"></div>
+            </div>
+        </div>
+    </div>
+
+    <button class="dance-btn" id="action-btn">APERTA PARA DANÇAR!</button>
+
+    <script>
+        const neymar = document.getElementById('neymar-player');
+        const btn = document.getElementById('action-btn');
+        const countDisplay = document.getElementById('dance-count');
+        
+        let count = 0;
+        let lastSide = 'right';
+
+        btn.addEventListener('click', () => {
+            // Incrementa o contador de dança
+            count++;
+            countDisplay.innerText = count;
+
+            // Alterna o lado do passinho (Six / Seven) para dar dinâmica
+            if (lastSide === 'right') {
+                neymar.classList.remove('dance-right');
+                neymar.classList.add('dance-left');
+                lastSide = 'left';
+            } else {
+                neymar.classList.remove('dance-left');
+                neymar.classList.add('dance-right');
+                lastSide = 'right';
+            }
+
+            // Remove o efeito físico do impacto logo a seguir para resetar o movimento
+            setTimeout(() => {
+                neymar.classList.remove('dance-left', 'dance-right');
+            }, 120);
+        });
+    </script>
+</body>
+</html>
